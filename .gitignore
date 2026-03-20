@@ -1,0 +1,12 @@
+# Compilación
+target/
+*.class
+
+# IntelliJ
+.idea/
+*.iml
+out/
+
+# Sistema
+*.log
+.DS_Store
