@@ -10,3 +10,4 @@ out/
 # Sistema
 *.log
 .DS_Store
+.env
