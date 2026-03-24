@@ -39,4 +39,33 @@ public class AmadeusService {
         JsonNode nodoJson = objectMapper.readTree(response.body());
         return nodoJson.get("access_token").asText();
     }
+
+    public String buscarVuelos(String token, String origen, String destino, String fecha) throws Exception {
+        // Construcción de la URL con los parámetros
+        String url = "https://test.api.amadeus.com/v2/shopping/flight-offers?originLocationCode=" + origen
+                + "&destinationLocationCode=" + destino
+                + "&departureDate=" + fecha
+                + "&adults=1&currencyCode=EUR";
+        // Preparamos la petición GET con la autorización
+        HttpRequest request = HttpRequest.newBuilder().uri(URI.create(url))
+                .header("Authorization", "Bearer " + token).GET().build();
+        // Enviamos la petición y recogemos la respuesta
+        HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
+
+        return response.body();
+    }
+
+    public void procesarVuelos(String jsonTexto)  throws Exception {
+        // Convertimos el texto en un árbol navegable
+        JsonNode raiz = objectMapper.readTree(jsonTexto);
+
+        // Entramos en el array "data" y seleccionamos el primer vuelo (el 0)
+        JsonNode primerVuelo = raiz.get("data").get(0);
+
+        // Navegamos hasta el precio y lo extraemos como texto
+        String precio = primerVuelo.get("price").get("total").asText();
+
+        System.out.println("El precio del vuelo es: " + precio + " EUR");
+    }
+    
 }
